@@ -1,0 +1,150 @@
+---
+import { getEntry, render } from 'astro:content';
+import { Image } from 'astro:assets';
+import '@fontsource-variable/inter/wght.css';
+import '@fontsource-variable/outfit/wght.css';
+import '@fontsource/ibm-plex-mono/latin-400.css';
+import { translations, type Language } from '../i18n';
+import { cover, press } from '../archive';
+import Gallery from '../components/Gallery.astro';
+import '../styles/tributo.css';
+
+export function getStaticPaths() {
+  return [
+    { params: { lang: undefined }, props: { lang: 'es' } },
+    { params: { lang: 'en' }, props: { lang: 'en' } },
+  ];
+}
+
+interface Props { lang: Language }
+
+const { lang } = Astro.props;
+const ui = translations[lang];
+const carta = await getEntry('cartas', ui.entry);
+if (!carta) throw new Error(`Missing tribute letter: ${ui.entry}`);
+
+const { Content } = await render(carta);
+const { title, description, author, date } = carta.data;
+const formattedDate = new Intl.DateTimeFormat(ui.locale, {
+  dateStyle: 'long',
+  timeZone: 'UTC',
+}).format(date);
+const edition = new Intl.DateTimeFormat(ui.locale, {
+  month: 'long',
+  year: 'numeric',
+  timeZone: 'UTC',
+}).format(date);
+const dateTime = date.toISOString().slice(0, 10);
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const logo = `${base}/omnia-logo.svg`;
+const icon = `${base}/omnia.svg`;
+const canonical = Astro.site && new URL(`${base}${ui.path}`, Astro.site);
+const editions = Object.entries(translations).map(([code, edition]) => ({
+  code,
+  label: edition.language,
+  href: `${base}${edition.path}`,
+}));
+const pressDate = new Intl.DateTimeFormat(ui.locale, { dateStyle: 'medium', timeZone: 'UTC' });
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#0b100f" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:locale" content={ui.socialLocale} />
+    {canonical && (
+      <>
+        <link rel="canonical" href={canonical} />
+        {editions.map(({ code, href }) => (
+          <link rel="alternate" hreflang={code} href={new URL(href, canonical)} />
+        ))}
+        <link rel="alternate" hreflang="x-default" href={new URL(`${base}/`, canonical)} />
+        <meta property="og:url" content={canonical} />
+        <meta property="og:image" content={new URL(cover.image.src, canonical)} />
+      </>
+    )}
+    <link rel="icon" href={icon} type="image/svg+xml" />
+    <title>{title}</title>
+  </head>
+  <body id="inicio">
+    <a class="skip-link" href={`#${ui.letterId}`}>{ui.skip}</a>
+    <header class="site-header">
+      <div class="shell header-inner">
+        <a class="brand" href="#inicio"><img src={logo} width="105" height="25" alt="Omnia" /></a>
+        <nav class="section-nav" aria-label={ui.navigation}>
+          <a href={`#${ui.letterId}`}>{ui.letter}</a>
+          <a href={`#${ui.galleryId}`}>{ui.gallery}</a>
+          <a href={`#${ui.pressId}`}>{ui.press}</a>
+        </nav>
+        <nav class="language-nav" aria-label={ui.languages}>
+          {editions.map(({ code, label, href }) => (
+            <a href={href} lang={code} hreflang={code} aria-label={label} aria-current={code === lang ? 'page' : undefined}>
+              {code.toUpperCase()}
+            </a>
+          ))}
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="titulo">
+        <div class="shell hero-inner">
+          <div class="hero-copy">
+            <p class="eyebrow"><span aria-hidden="true"></span>Málaga · {edition}</p>
+            <h1 id="titulo">{ui.greeting}<br /><em>Omnia</em>.</h1>
+            <p class="lede">{description}</p>
+            <a class="read-link" href={`#${ui.letterId}`}>{ui.read} <span aria-hidden="true">↓</span></a>
+          </div>
+          <figure class="hero-preview">
+            <Image src={cover.image} alt={cover.title[lang]} widths={[480, 720, 1200]} width={720} sizes="(max-width: 46rem) 92vw, 44vw" format="webp" priority />
+            <figcaption><a href={`#${ui.galleryId}`}>{ui.gallery} <span aria-hidden="true">↓</span></a></figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <div class="shell reading-layout">
+        <article class="letter" id={ui.letterId} aria-labelledby="carta-titulo">
+          <header class="letter-header">
+            <h2 id="carta-titulo">{ui.letter}</h2>
+            <p class="eyebrow"><time datetime={dateTime}>{formattedDate}</time></p>
+          </header>
+          <div class="prose"><Content /></div>
+          <footer class="signature"><span aria-hidden="true"></span><p>{author}</p></footer>
+        </article>
+
+      </div>
+
+      <Gallery {lang} />
+
+      <section class="shell archive-section" id={ui.pressId} aria-labelledby="press-title">
+        <h2 class="section-title" id="press-title">{ui.press}</h2>
+        <ul class="press-list">
+          {press.map(({ source, date, title, url }) => (
+            <li>
+              <a href={url}>
+                <span>
+                  <span class="eyebrow press-meta">{source} · <time datetime={date}>{pressDate.format(new Date(date))}</time></span>
+                  {title[lang]}
+                </span>
+                <span class="press-arrow" aria-hidden="true">↗</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="shell footer-inner">
+        <a class="brand" href="#inicio"><img src={logo} width="84" height="20" alt="Omnia" /></a>
+        <a class="back-link" href="#inicio">{ui.back} <span aria-hidden="true">↑</span></a>
+      </div>
+    </footer>
+  </body>
+</html>

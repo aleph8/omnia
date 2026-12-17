@@ -1,0 +1,100 @@
+---
+import { platform, senate } from '../archive';
+import { translations, type Language } from '../i18n';
+import GalleryCard from './GalleryCard.astro';
+
+interface Props { lang: Language }
+
+const { lang } = Astro.props;
+const ui = translations[lang];
+const date = new Intl.DateTimeFormat(ui.locale, {
+  dateStyle: 'long',
+  timeZone: 'UTC',
+}).format(new Date('2026-03-20'));
+const featuredCount = 6;
+---
+
+<section class="shell archive-section" id={ui.galleryId} aria-labelledby="gallery-title">
+  <h2 class="section-title" id="gallery-title">{ui.gallery}</h2>
+
+  <section class="gallery-group" aria-labelledby="platform-title">
+    <h3 id="platform-title">{ui.platform}</h3>
+    <ul class="gallery-grid">
+      {platform.slice(0, featuredCount).map(({ image, title }) => (
+        <GalleryCard {image} caption={title[lang]} />
+      ))}
+    </ul>
+    <details class="gallery-more">
+      <summary>{ui.more} ({platform.length - featuredCount})</summary>
+      <ul class="gallery-grid">
+        {platform.slice(featuredCount).map(({ image, title }) => (
+          <GalleryCard {image} caption={title[lang]} />
+        ))}
+      </ul>
+    </details>
+  </section>
+
+  <section class="gallery-group" aria-labelledby="senate-title">
+    <h3 id="senate-title">{ui.senate}</h3>
+    <p class="eyebrow"><time datetime="2026-03-20">{date}</time></p>
+    <ul class="gallery-grid senate-grid">
+      {senate.map(({ image, title }) => <GalleryCard {image} caption={title[lang]} />)}
+    </ul>
+  </section>
+
+  <dialog class="gallery-dialog" aria-label={ui.gallery}>
+    <div class="dialog-toolbar">
+      <p class="eyebrow" data-count></p>
+      <a data-full-size target="_blank" rel="noopener">{ui.fullSize}</a>
+      <form method="dialog">
+        <button type="submit" autofocus aria-label={ui.close}>×</button>
+      </form>
+    </div>
+    <figure>
+      <img alt="" />
+      <figcaption data-caption aria-live="polite"></figcaption>
+    </figure>
+    <div class="dialog-controls">
+      <button type="button" data-previous aria-label={ui.previous}>←</button>
+      <button type="button" data-next aria-label={ui.next}>→</button>
+    </div>
+  </dialog>
+</section>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('.gallery-dialog');
+  const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-gallery-image]'));
+  const image = dialog?.querySelector('img');
+  const caption = dialog?.querySelector('[data-caption]');
+  const count = dialog?.querySelector('[data-count]');
+  const fullSize = dialog?.querySelector<HTMLAnchorElement>('[data-full-size]');
+
+  if (dialog && image && caption && count && fullSize && typeof dialog.showModal === 'function') {
+    let index = 0;
+
+    const displayImage = (position: number) => {
+      index = (position + links.length) % links.length;
+      const link = links[index];
+      caption.textContent = link.querySelector('.gallery-caption')?.firstChild?.textContent?.trim() ?? '';
+      count.textContent = `${index + 1} / ${links.length}`;
+      image.src = link.href;
+      fullSize.href = link.href;
+    };
+
+    links.forEach((link, position) => {
+      link.addEventListener('click', (event) => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        displayImage(position);
+        dialog.showModal();
+      });
+    });
+
+    dialog.querySelector('[data-previous]')?.addEventListener('click', () => displayImage(index - 1));
+    dialog.querySelector('[data-next]')?.addEventListener('click', () => displayImage(index + 1));
+    dialog.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowLeft') displayImage(index - 1);
+      if (event.key === 'ArrowRight') displayImage(index + 1);
+    });
+  }
+</script>
