@@ -79,13 +79,6 @@ export const pressPhotos = [
   },
 ];
 
-export const senateVideo = {
-  ...photograph('video-ccii', 'Lectura del decálogo durante la ceremonia en el Senado', 'Reading of the engineering manifesto at the Senate ceremony'),
-  source: 'CCII · YouTube',
-  url: 'https://www.youtube.com/watch?v=DaYmXgA6gZo',
-  embedUrl: 'https://www.youtube-nocookie.com/embed/DaYmXgA6gZo',
-};
-
 export const press = [
   {
     source: 'Computerworld',

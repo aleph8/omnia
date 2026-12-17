@@ -5,7 +5,7 @@ import '@fontsource-variable/inter/wght.css';
 import '@fontsource-variable/outfit/wght.css';
 import '@fontsource/ibm-plex-mono/latin-400.css';
 import { translations, type Language } from '../i18n';
-import { cover, press, senateVideo } from '../archive';
+import { cover, press } from '../archive';
 import Gallery from '../components/Gallery.astro';
 import '../styles/tributo.css';
 
@@ -166,26 +166,6 @@ const structuredData = canonical && JSON.stringify({
             </li>
           ))}
         </ul>
-        <article class="video-card">
-          <details>
-            <summary>
-              <span class="video-preview">
-                <Image src={senateVideo.image} alt="" width={480} format="webp" />
-                <span class="video-play" aria-hidden="true">▶</span>
-              </span>
-              <span class="gallery-caption">{senateVideo.title[lang]}</span>
-            </summary>
-            <iframe
-              src={senateVideo.embedUrl}
-              title={senateVideo.title[lang]}
-              loading="lazy"
-              allow="encrypted-media; picture-in-picture"
-              allowfullscreen
-              referrerpolicy="strict-origin-when-cross-origin"
-            ></iframe>
-          </details>
-          <a class="gallery-credit eyebrow" href={senateVideo.url}>{senateVideo.source} · {ui.watchOnYouTube} <span aria-hidden="true">↗</span></a>
-        </article>
       </section>
     </main>
 

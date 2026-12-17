@@ -396,62 +396,6 @@ a.gallery-credit:hover { color: var(--accent); }
 .press-list a:hover { color: var(--accent); }
 .press-meta { display: block; margin-bottom: 0.25rem; }
 
-.video-card {
-  max-width: 35rem;
-  margin-top: 2rem;
-  border: 1px solid var(--line);
-  border-radius: 0.5rem;
-  background: var(--surface);
-}
-
-.video-card summary {
-  display: block;
-  border-radius: 0.5rem 0.5rem 0 0;
-  cursor: pointer;
-  text-decoration: none;
-}
-
-.video-card summary::-webkit-details-marker { display: none; }
-.video-card summary:hover .gallery-caption { color: var(--accent); }
-
-.video-preview {
-  position: relative;
-  display: grid;
-  place-items: center;
-  aspect-ratio: 16 / 9;
-  overflow: hidden;
-  border-radius: 0.5rem 0.5rem 0 0;
-  background: var(--canvas);
-}
-
-.video-preview img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.video-play {
-  position: absolute;
-  display: grid;
-  width: 3rem;
-  aspect-ratio: 1;
-  place-items: center;
-  border: 1px solid var(--muted);
-  border-radius: 50%;
-  background: #0b100fdf;
-  color: var(--accent);
-}
-
-.video-card details[open] .video-preview { display: none; }
-.video-card .gallery-credit { padding: 0 0.8rem 0.75rem; }
-.video-card iframe {
-  display: block;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  margin-bottom: 0.6rem;
-  border: 0;
-}
-
 .back-link span { margin-inline-start: 0.3rem; }
 
 @media (max-width: 46rem) {
