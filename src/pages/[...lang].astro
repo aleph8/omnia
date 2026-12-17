@@ -5,7 +5,7 @@ import '@fontsource-variable/inter/wght.css';
 import '@fontsource-variable/outfit/wght.css';
 import '@fontsource/ibm-plex-mono/latin-400.css';
 import { translations, type Language } from '../i18n';
-import { cover, press } from '../archive';
+import { cover, press, senateVideo } from '../archive';
 import Gallery from '../components/Gallery.astro';
 import '../styles/tributo.css';
 
@@ -39,12 +39,27 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const logo = `${base}/omnia-logo.svg`;
 const icon = `${base}/omnia.svg`;
 const canonical = Astro.site && new URL(`${base}${ui.path}`, Astro.site);
+const socialImagePath = `${base}/omnia-social-${lang}.jpg`;
+const socialImage = canonical ? new URL(socialImagePath, canonical).href : socialImagePath;
 const editions = Object.entries(translations).map(([code, edition]) => ({
   code,
   label: edition.language,
   href: `${base}${edition.path}`,
+  socialLocale: edition.socialLocale,
 }));
 const pressDate = new Intl.DateTimeFormat(ui.locale, { dateStyle: 'medium', timeZone: 'UTC' });
+const searchTitle = `${title} | ${ui.searchTitle}`;
+const structuredData = canonical && JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  url: canonical.href,
+  name: searchTitle,
+  description: ui.searchDescription,
+  inLanguage: lang,
+  author: { '@type': 'Person', name: author },
+  about: { '@type': 'SoftwareApplication', name: 'Omnia', url: 'https://omniasec.ai/' },
+  primaryImageOfPage: { '@type': 'ImageObject', contentUrl: socialImage, width: 1200, height: 630 },
+}).replace(/</g, '\\u003c');
 ---
 
 <!doctype html>
@@ -52,25 +67,41 @@ const pressDate = new Intl.DateTimeFormat(ui.locale, { dateStyle: 'medium', time
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content={description} />
+    <meta name="description" content={ui.searchDescription} />
+    <meta name="author" content={author} />
     <meta name="theme-color" content="#0b100f" />
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Gracias, Omnia." />
     <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
+    <meta property="og:description" content={ui.searchDescription} />
     <meta property="og:locale" content={ui.socialLocale} />
+    {editions.filter(({ code }) => code !== lang).map(({ socialLocale }) => (
+      <meta property="og:locale:alternate" content={socialLocale} />
+    ))}
+    <meta property="og:image" content={socialImage} />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ui.socialImageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={ui.searchDescription} />
+    <meta name="twitter:image" content={socialImage} />
+    <meta name="twitter:image:alt" content={ui.socialImageAlt} />
     {canonical && (
       <>
         <link rel="canonical" href={canonical} />
+        <link rel="sitemap" type="application/xml" href={`${base}/sitemap-index.xml`} />
         {editions.map(({ code, href }) => (
           <link rel="alternate" hreflang={code} href={new URL(href, canonical)} />
         ))}
         <link rel="alternate" hreflang="x-default" href={new URL(`${base}/`, canonical)} />
         <meta property="og:url" content={canonical} />
-        <meta property="og:image" content={new URL(cover.image.src, canonical)} />
       </>
     )}
+    {structuredData && <script type="application/ld+json" set:html={structuredData} />}
     <link rel="icon" href={icon} type="image/svg+xml" />
-    <title>{title}</title>
+    <title>{searchTitle}</title>
   </head>
   <body id="inicio">
     <a class="skip-link" href={`#${ui.letterId}`}>{ui.skip}</a>
@@ -103,7 +134,6 @@ const pressDate = new Intl.DateTimeFormat(ui.locale, { dateStyle: 'medium', time
           </div>
           <figure class="hero-preview">
             <Image src={cover.image} alt={cover.title[lang]} widths={[480, 720, 1200]} width={720} sizes="(max-width: 46rem) 92vw, 44vw" format="webp" priority />
-            <figcaption><a href={`#${ui.galleryId}`}>{ui.gallery} <span aria-hidden="true">↓</span></a></figcaption>
           </figure>
         </div>
       </section>
@@ -117,7 +147,6 @@ const pressDate = new Intl.DateTimeFormat(ui.locale, { dateStyle: 'medium', time
           <div class="prose"><Content /></div>
           <footer class="signature"><span aria-hidden="true"></span><p>{author}</p></footer>
         </article>
-
       </div>
 
       <Gallery {lang} />
@@ -137,6 +166,26 @@ const pressDate = new Intl.DateTimeFormat(ui.locale, { dateStyle: 'medium', time
             </li>
           ))}
         </ul>
+        <article class="video-card">
+          <details>
+            <summary>
+              <span class="video-preview">
+                <Image src={senateVideo.image} alt="" width={480} format="webp" />
+                <span class="video-play" aria-hidden="true">▶</span>
+              </span>
+              <span class="gallery-caption">{senateVideo.title[lang]}</span>
+            </summary>
+            <iframe
+              src={senateVideo.embedUrl}
+              title={senateVideo.title[lang]}
+              loading="lazy"
+              allow="encrypted-media; picture-in-picture"
+              allowfullscreen
+              referrerpolicy="strict-origin-when-cross-origin"
+            ></iframe>
+          </details>
+          <a class="gallery-credit eyebrow" href={senateVideo.url}>{senateVideo.source} · {ui.watchOnYouTube} <span aria-hidden="true">↗</span></a>
+        </article>
       </section>
     </main>
 

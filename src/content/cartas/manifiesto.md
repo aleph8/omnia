@@ -19,10 +19,10 @@ Y, por último, gracias a Bernardo por su labor de mentoría, por ser uno más d
 
 Todo esto se queda en nada comparado con lo que hay detrás. Me faltan palabras para hacerles justicia a estas personas tan grandes. Quizá, si estás leyendo esto y eres ajeno al asunto, no entiendas lo que significa.
 
-Estamos hablando de oportunidades. De poder demostrar de lo que es capaz una persona. De que tres «mataos» en el sótano de VirusTotal estuvieran jugando en las grandes ligas. Plantando cara, a pesar del síndrome del impostor… Y sé que más de uno se ha llevado una cura de humildad por nuestro trabajo.
+Estamos hablando de oportunidades. De poder demostrar de lo que es capaz una persona. De que tres "mataos" en el sótano de VirusTotal estuvieran jugando en las grandes ligas. Plantando cara, a pesar del síndrome del impostor... Y sé que más de uno se ha llevado una cura de humildad por nuestro trabajo.
 
-Omnia era también el ambiente, el pique sano, el compañerismo y, sobre todo, las ganas, la ilusión y la libertad. Estaba en momentos como el «community incident» (tuvimos que rehacer la comunidad entera por discrepancias con el diseño), el «caso llama.cpp» (un pequeño problemilla… digamos que con el *billing*, durante unas pruebas con LLM de pesos abiertos), el día de la «MCP Feature Troyano» (cuando metimos una funcionalidad enmascarada por otra) o el día que fuimos a recoger el premio al Senado… Y puedo seguir enumerando.
+Omnia era también el ambiente, el pique sano, el compañerismo y, sobre todo, las ganas, la ilusión y la libertad. Estaba en momentos como el "community incident" (tuvimos que rehacer la comunidad entera por discrepancias con el diseño), el "caso llama.cpp" (un pequeño problemilla… digamos que con el *billing*, durante unas pruebas con LLM de pesos abiertos), el día de la "MCP Feature Troyano" (cuando metimos una funcionalidad enmascarada por otra) o el día que fuimos a recoger el premio al Senado... y puedo seguir enumerando.
 
 Y el impacto. No te puedes ni imaginar el impacto que hemos conseguido. Aunque nunca se reconozca, tendrás que fiarte de mí.
 
-Puede que yo haya sido de los que más se han involucrado en Omnia, pero todo termina y hay que saber pasar página. Me quedo agradecido por haber formado parte de esto tan maravilloso que hemos construido y que, incluso a día de hoy, mantiene el tipo… Porque, al final, Omnia tenía algo propio: personalidad… y espíritu.
+Puede que yo haya sido de los que más se han involucrado en Omnia, pero todo termina y hay que saber pasar página. Me quedo agradecido por haber formado parte de esto tan maravilloso que hemos construido y que, incluso a día de hoy, mantiene el tipo ... al final, Omnia tenía algo propio: personalidad y espíritu.

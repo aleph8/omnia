@@ -1,5 +1,5 @@
 ---
-import { platform, senate } from '../archive';
+import { platform, pressPhotos, senate } from '../archive';
 import { translations, type Language } from '../i18n';
 import GalleryCard from './GalleryCard.astro';
 
@@ -12,13 +12,15 @@ const date = new Intl.DateTimeFormat(ui.locale, {
   timeZone: 'UTC',
 }).format(new Date('2026-03-20'));
 const featuredCount = 6;
+const pressRows = [pressPhotos.slice(0, 2), pressPhotos.slice(2)];
+const photoColumns = (photos: typeof senate | typeof pressPhotos) =>
+  photos.map(({ image }) => `minmax(0, ${image.width / image.height}fr)`).join(' ');
 ---
 
 <section class="shell archive-section" id={ui.galleryId} aria-labelledby="gallery-title">
   <h2 class="section-title" id="gallery-title">{ui.gallery}</h2>
 
-  <section class="gallery-group" aria-labelledby="platform-title">
-    <h3 id="platform-title">{ui.platform}</h3>
+  <section class="gallery-group" aria-label={ui.platform}>
     <ul class="gallery-grid">
       {platform.slice(0, featuredCount).map(({ image, title }) => (
         <GalleryCard {image} caption={title[lang]} />
@@ -35,11 +37,22 @@ const featuredCount = 6;
   </section>
 
   <section class="gallery-group" aria-labelledby="senate-title">
-    <h3 id="senate-title">{ui.senate}</h3>
-    <p class="eyebrow"><time datetime="2026-03-20">{date}</time></p>
-    <ul class="gallery-grid senate-grid">
-      {senate.map(({ image, title }) => <GalleryCard {image} caption={title[lang]} />)}
+    <header class="gallery-group-heading">
+      <h3 id="senate-title">{ui.senate}</h3>
+      <time class="eyebrow" datetime="2026-03-20">{date}</time>
+    </header>
+    <ul class="gallery-grid photo-row" style={{ '--photo-columns': photoColumns(senate) }}>
+      {senate.map((entry) => <GalleryCard image={entry.image} caption={entry.title[lang]} credit={'credit' in entry ? entry.credit : undefined} photo />)}
     </ul>
+  </section>
+
+  <section class="gallery-group" aria-labelledby="press-photo-title">
+    <h3 id="press-photo-title">{ui.pressPhotos}</h3>
+    {pressRows.map((row) => (
+      <ul class="gallery-grid photo-row" style={{ '--photo-columns': photoColumns(row) }}>
+        {row.map(({ image, title, credit }) => <GalleryCard {image} caption={title[lang]} {credit} photo />)}
+      </ul>
+    ))}
   </section>
 
   <dialog class="gallery-dialog" aria-label={ui.gallery}>
@@ -75,7 +88,7 @@ const featuredCount = 6;
     const displayImage = (position: number) => {
       index = (position + links.length) % links.length;
       const link = links[index];
-      caption.textContent = link.querySelector('.gallery-caption')?.firstChild?.textContent?.trim() ?? '';
+      caption.textContent = link.dataset.galleryImage ?? '';
       count.textContent = `${index + 1} / ${links.length}`;
       image.src = link.href;
       fullSize.href = link.href;

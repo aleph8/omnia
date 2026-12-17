@@ -11,11 +11,20 @@ function photograph(file: string, es: string, en: string) {
   return { image, title: { es, en } };
 }
 
-export const cover = photograph('mercado', 'Market Intelligence de Omnia', 'Omnia Market Intelligence');
+export const cover = photograph(
+  'equipo-about',
+  'El equipo de Omnia en una sesión de trabajo',
+  'The Omnia team at work',
+);
+
+const computerworld = 'https://www.computerworld.es/article/4167695/alejandro-garcia-pelaez-omniasec-en-ciberseguridad-el-valor-ya-no-esta-en-una-herramienta-sino-en-hacer-que-todo-funcione-como-un-sistema.html';
+const ccii = 'https://ccii.es/noticias/827-la-ingenieria-informatica-entrega-sus-premios-nacionales-en-el-senado-de-espana';
+const sur = 'https://www.surinenglish.com/malaga/malaga-city/omnia-the-project-born-googles-basement-becomes-20260220130551-nt.html';
+const hackersWeek = 'https://hackersweek.es/events/omnia-intelligence';
 
 export const platform = [
   photograph('inicio', 'Pantalla de inicio del chat', 'Chat home screen'),
-  cover,
+  photograph('mercado', 'Market Intelligence de Omnia', 'Omnia Market Intelligence'),
   photograph('analisis-chat', 'Análisis de un archivo desde el chat', 'File analysis from the chat'),
   photograph('flujo', 'Diagrama de un flujo de investigación', 'Investigation workflow diagram'),
   photograph('comunidad', 'Agentes compartidos en la comunidad', 'Agents shared by the community'),
@@ -44,28 +53,63 @@ export const platform = [
 ];
 
 export const senate = [
-  photograph('entrega-senado', 'Alejandro interviene en la ceremonia de entrega', 'Alejandro speaking at the awards ceremony'),
+  {
+    ...photograph('entrega-senado', 'Alejandro interviene en la ceremonia de entrega', 'Alejandro speaking at the awards ceremony'),
+    credit: { label: 'Omniasec · Computerworld', url: computerworld },
+  },
   photograph('exterior-senado', 'Foto de grupo frente al Senado', 'Group photo outside the Spanish Senate'),
 ];
+
+export const pressPhotos = [
+  {
+    ...photograph('sur-feb', 'El equipo de Omnia con Bernardo Quintero', 'The Omnia team with Bernardo Quintero'),
+    credit: { label: 'Marilú Báez · SUR in English', url: sur },
+  },
+  {
+    ...photograph('cw-alejandro', 'Alejandro García Peláez durante una presentación', 'Alejandro García Peláez during a presentation'),
+    credit: { label: 'Omniasec · Computerworld', url: computerworld },
+  },
+  {
+    ...photograph('ccii', 'Foto de grupo de los Premios Nacionales de Ingeniería Informática', 'Group photo from the National Computer Engineering Awards'),
+    credit: { label: 'CCII', url: ccii },
+  },
+  {
+    ...photograph('hackersweek', 'Cartel de la charla de Omnia en la Hackers Week', 'Poster for the Omnia talk at Hackers Week'),
+    credit: { label: 'Hackers Week · ETSI Informática UMA', url: hackersWeek },
+  },
+];
+
+export const senateVideo = {
+  ...photograph('video-ccii', 'Lectura del decálogo durante la ceremonia en el Senado', 'Reading of the engineering manifesto at the Senate ceremony'),
+  source: 'CCII · YouTube',
+  url: 'https://www.youtube.com/watch?v=DaYmXgA6gZo',
+  embedUrl: 'https://www.youtube-nocookie.com/embed/DaYmXgA6gZo',
+};
 
 export const press = [
   {
     source: 'Computerworld',
     date: '2026-05-06',
     title: { es: 'Entrevista con Alejandro García Peláez sobre Omniasec', en: 'Interview with Alejandro García Peláez about Omniasec' },
-    url: 'https://www.computerworld.es/article/4167695/alejandro-garcia-pelaez-omniasec-en-ciberseguridad-el-valor-ya-no-esta-en-una-herramienta-sino-en-hacer-que-todo-funcione-como-un-sistema.html',
+    url: computerworld,
   },
   {
     source: 'CCII',
     date: '2026-03-20',
     title: { es: 'Crónica oficial de la entrega de premios en el Senado', en: 'Official account of the awards ceremony at the Senate' },
-    url: 'https://ccii.es/noticias/827-la-ingenieria-informatica-entrega-sus-premios-nacionales-en-el-senado-de-espana',
+    url: ccii,
   },
   {
     source: 'GNOSS',
     date: '2026-03-20',
     title: { es: 'Omnia recibe el Premio Nacional de Ingeniería Informática', en: 'Omnia receives the National Computer Engineering Award' },
     url: 'https://gnoss.com/recurso/gnoss-entrega-el-premio-dentro-de-la-categoria/8498b835-1f25-3ea5-2b47-b98ae19bc51f',
+  },
+  {
+    source: 'Hackers Week',
+    date: '2026-03-12',
+    title: { es: 'Ficha de la charla con Alejandro García Peláez y Álvaro Sánchez Hernández', en: 'Talk listing for Alejandro García Peláez and Álvaro Sánchez Hernández' },
+    url: hackersWeek,
   },
   {
     source: 'Aula Magna',
@@ -77,7 +121,7 @@ export const press = [
     source: 'SUR in English',
     date: '2026-02-20',
     title: { es: 'El premio nacional y el paso de Omnia a empresa', en: 'Omnia’s national award and transition to a start-up' },
-    url: 'https://www.surinenglish.com/malaga/malaga-city/omnia-the-project-born-googles-basement-becomes-20260220130551-nt.html',
+    url: sur,
   },
   {
     source: 'SUR in English',
