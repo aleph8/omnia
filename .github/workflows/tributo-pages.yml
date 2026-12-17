@@ -28,7 +28,7 @@ jobs:
         with:
           node-version: 24
         env:
-          PAGES_ORIGIN: ${{ steps.pages.outputs.origin }}
+          PAGES_ORIGIN: https://${{ steps.pages.outputs.host }}
           PAGES_BASE_PATH: ${{ steps.pages.outputs.base_path }}
 
   deploy:
