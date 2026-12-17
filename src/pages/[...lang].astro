@@ -56,7 +56,6 @@ const structuredData = canonical && JSON.stringify({
   name: searchTitle,
   description: ui.searchDescription,
   inLanguage: lang,
-  author: { '@type': 'Person', name: author },
   about: { '@type': 'SoftwareApplication', name: 'Omnia', url: 'https://omniasec.ai/' },
   primaryImageOfPage: { '@type': 'ImageObject', contentUrl: socialImage, width: 1200, height: 630 },
 }).replace(/</g, '\\u003c');
@@ -68,7 +67,6 @@ const structuredData = canonical && JSON.stringify({
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={ui.searchDescription} />
-    <meta name="author" content={author} />
     <meta name="theme-color" content="#0b100f" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Gracias, Omnia." />
